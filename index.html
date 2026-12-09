@@ -733,7 +733,6 @@
               <article class="hotel"><div><span class="eyebrow">Junto a Plaza de Galicia</span><h3>Hotel Universal <small style="font:300 15px var(--sans)">★★</small></h3><p>2 habitaciones dobles · 380 €<br>2 habitaciones triples · 440 €</p></div><div class="hotel-foot"><span class="hotel-price">2 noches</span><a href="https://www.hoteluniversalsantiago.com/" target="_blank" rel="noopener">Web oficial ↗</a></div></article>
               <article class="hotel"><div><span class="eyebrow">Junto a Plaza de Galicia</span><h3>Nest Style Santiago</h3><p>5 habitaciones dobles con desayuno · 442 €</p></div><div class="hotel-foot"><span class="hotel-price">2 noches</span><a href="https://neststylehotels.com/alojamiento/nest-style-santiago/" target="_blank" rel="noopener">Web oficial ↗</a></div></article>
             </div>
-            <!-- TEXTO MODIFICADO AQUÍ -->
             <p class="fineprint">Los precios indicados son reales y corresponden a reservas ya realizadas. Si os interesa alguna de estas habitaciones, por favor, poneros en contacto directamente con los novios para confirmarlo.</p>
             
             <div class="promo">
@@ -777,12 +776,12 @@
               <summary>Si queréis tener un detalle</summary>
               <div class="gift-details-body">
                 <p class="gift-details-label">Cuenta bancaria · Ana y David</p>
-                <div class="iban" id="ibanText">ESXX XXXX XXXX XXXX XXXX</div>
+                <!-- NÚMERO DE CUENTA ACTUALIZADO -->
+                <div class="iban" id="ibanText">ES55 0073 0100 5609 0389 3289</div>
                 <button class="btn" id="copyIban" type="button" style="width:100%">Copiar número de cuenta</button>
                 <span class="fineprint" id="ibanStatus" role="status"></span>
               </div>
             </details>
-            <p class="fineprint" style="margin-top:20px">Antes de publicar la web, sustituid el IBAN por el definitivo y valorad compartirlo solo con invitados.</p>
           </div>
         </div>
       </div>
@@ -942,6 +941,8 @@
       copyText(document.getElementById('promoCode').textContent.trim(), document.getElementById('promoStatus'), 'Código copiado.', this);
     });
     document.getElementById('copyIban').addEventListener('click', function() {
+      // Al hacer trim, copiará el IBAN con los espacios tal cual está en el HTML. 
+      // Si prefieres que lo copie sin espacios, cambia el textContent por .replace(/\s/g, '')
       copyText(document.getElementById('ibanText').textContent.trim(), document.getElementById('ibanStatus'), 'Número de cuenta copiado.', this);
     });
 
