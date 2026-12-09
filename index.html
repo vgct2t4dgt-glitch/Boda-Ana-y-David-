@@ -78,12 +78,12 @@
       min-height:100svh; 
       display:flex;
       flex-direction:column;
-      justify-content:space-between; /* Separa los nombres arriba y los detalles abajo */
+      justify-content:space-between; 
       align-items:center;
       text-align:center;
       color:white;
       background:#3d493e;
-      padding: 140px 24px 80px; /* Más espacio arriba para que respire */
+      padding: 140px 24px 80px; 
       overflow:hidden;
     }
     .hero-bg{
@@ -95,7 +95,6 @@
       object-position:center center;
       z-index:0;
     }
-    /* Degradado mínimo: oscurece solo arriba y abajo, deja el centro libre */
     .hero:before{
       content:"";
       position:absolute;
@@ -104,14 +103,13 @@
       z-index:1;
     }
     
-    /* Nombres arriba */
     .hero-top {
       position:relative;
       z-index:2;
       width:100%;
     }
     .hero h1{
-      font-size:clamp(40px, 6vw, 85px); /* Mucho más pequeño y elegante */
+      font-size:clamp(40px, 6vw, 85px);
       line-height:1.1;
       letter-spacing:.02em;
       margin:0;
@@ -124,7 +122,6 @@
       font-style: italic;
     }
 
-    /* Detalles abajo */
     .hero-bottom-content {
       position:relative;
       z-index:2;
@@ -389,6 +386,29 @@
     .section--dark .text-link{color:var(--paper);text-decoration-color:rgba(255,255,255,.55)}
     .section--dark .text-link:hover{color:#fff}
 
+    /* CORRECCIONES DE CONTRASTE EN LA SECCIÓN OSCURA (MAPA) */
+    .section--dark .map-panel { color: var(--ink); }
+    
+    /* Hacer los títulos mucho más oscuros */
+    .section--dark .map-panel h3,
+    .section--dark .map-panel h3 em,
+    .section--dark .map-panel strong { color: var(--green-dark); }
+    
+    /* Hacer el texto de los párrafos más oscuro */
+    .section--dark .map-panel p { color: var(--ink); }
+    
+    .section--dark .map-panel .text-link { color: var(--green-dark); text-decoration-color: rgba(53,70,55,.4); }
+    .section--dark .map-panel .panel-meta { color: var(--green-dark); }
+    .section--dark .map-panel .bus-note .eyebrow { color: var(--green-dark); }
+    
+    /* Pestañas del mapa (Santiago, Iglesia, Pazo) más oscuras por defecto */
+    .section--dark .map-tabs button { color: var(--ink); }
+    .section--dark .map-tabs button[aria-pressed="true"] { background: var(--green-dark); color: #fff; }
+    .section--dark .map-tabs button[aria-pressed="true"] .tab-num { color: #fff; }
+
+    /* Título principal de la sección en blanco puro para que destaque */
+    .section--dark h2 { color: #ffffff; }
+
     @media(max-width:900px){
       .nav-inner{height:68px}.nav-links{gap:12px}.nav-links a{font-size:8px}
       .story-grid{gap:40px}.photo-main{height:540px}
@@ -519,7 +539,6 @@
     </div>
   </nav>
 
-  <!-- HERO EDITORIAL: Texto separado para dejar ver la foto -->
   <header class="hero" id="inicio">
     <img class="hero-bg" src="36eb7cba-a6dc-4fa6-80b8-b8c29400c547.jpeg" alt="" aria-hidden="true" fetchpriority="high">
     
