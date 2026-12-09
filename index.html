@@ -7,11 +7,19 @@
   <meta name="description" content="Ana y David se casan el 11 de septiembre de 2027. Toda la información para compartir con nosotros ese fin de semana en Galicia.">
   <title>Ana &amp; David — 11 septiembre 2027</title>
 
+  <!-- METADATOS PARA COMPARTIR EN REDES SOCIALES -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Ana &amp; David — 11 septiembre 2027">
   <meta property="og:description" content="Nos casamos. Toda la información del fin de semana en Galicia.">
-  <meta property="og:image" content="36eb7cba-a6dc-4fa6-80b8-b8c29400c547.jpeg">
+  <meta property="og:url" content="https://anaydavid2027.es/">
+  <meta property="og:image" content="https://anaydavid2027.es/36eb7cba-a6dc-4fa6-80b8-b8c29400c547.jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ana &amp; David — 11 septiembre 2027">
+  <meta name="twitter:description" content="Nos casamos. Toda la información del fin de semana en Galicia.">
+  <meta name="twitter:image" content="https://anaydavid2027.es/36eb7cba-a6dc-4fa6-80b8-b8c29400c547.jpeg">
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23354637'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='30' font-style='italic' fill='%23f4f1e9'%3EA%3C/text%3E%3C/svg%3E">
 
@@ -67,6 +75,7 @@
     .nav-links{display:flex;align-items:center;gap:clamp(14px,2.2vw,30px)}
     .nav-links a{font-size:9px;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;color:#555b51;transition:.2s}
     .nav-links a:hover{color:var(--green)}
+    
     /* Estilo especial para el enlace de confirmar en el menú */
     .nav-links a.rsvp-link {
       border: 1px solid var(--green);
@@ -314,7 +323,7 @@
     .gift-details-body{padding:20px 0 0;animation:appear .35s ease}
     .gift-details-label{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
     
-    /* CORRECCIÓN DEL IBAN PARA MÓVILES */
+    /* IBAN */
     .gift-details-body .iban{
       background:var(--paper-deep);
       border:1px solid var(--line);
@@ -565,7 +574,6 @@
         <a href="#programa">El transporte</a>
         <a href="#estancia">Alojamiento</a>
         <a href="#detalles">Detalles</a>
-        <!-- Enlace directo de RSVP añadido aquí -->
         <a href="#rsvp" class="rsvp-link">Confirmar</a>
       </div>
     </div>
@@ -926,7 +934,6 @@
     document.querySelectorAll('[data-tab]').forEach(button => button.addEventListener('click', () => showMapTab(button.dataset.tab)));
 
     function updateCountdown() {
-      // Se ha añadido T12:00:00 para que la cuenta atrás apunte al mediodía
       const target = new Date(`${WEDDING_DATE}T12:00:00`);
       const now = new Date();
       let distance = target.getTime() - now.getTime();
@@ -972,8 +979,11 @@
     document.getElementById('copyPromo').addEventListener('click', function() {
       copyText(document.getElementById('promoCode').textContent.trim(), document.getElementById('promoStatus'), 'Código copiado.', this);
     });
+    
+    // --- COPIA LIMPIA DEL IBAN (SIN ESPACIOS) ---
     document.getElementById('copyIban').addEventListener('click', function() {
-      copyText(document.getElementById('ibanText').textContent.trim(), document.getElementById('ibanStatus'), 'Número de cuenta copiado.', this);
+      const cleanIban = document.getElementById('ibanText').textContent.replace(/\s/g, '');
+      copyText(cleanIban, document.getElementById('ibanStatus'), 'Número de cuenta copiado.', this);
     });
 
     // --- Lógica del Formulario ---
@@ -982,6 +992,9 @@
     const guestCount = document.getElementById('guestCount');
     const guestTransport = document.getElementById('guestTransport');
     const guestSong = document.getElementById('guestSong');
+    // Referencias adicionales para limpiar
+    const guestNames = document.getElementById('guestNames');
+    const guestAllergies = document.getElementById('guestAllergies');
 
     function toggleConditionalFields() {
       const selectedAttendance = form.querySelector('input[name="asistencia"]:checked');
@@ -997,6 +1010,13 @@
         guestCount.required = false;
         guestTransport.required = false;
         guestSong.required = false;
+        
+        // --- LIMPIEZA DE CAMPOS AL MARCAR "NO" ---
+        guestCount.value = '';
+        guestTransport.value = '';
+        guestSong.value = '';
+        guestNames.value = '';
+        guestAllergies.value = '';
       }
     }
 
