@@ -300,11 +300,19 @@
     .gift-details[open] summary{padding-bottom:4px}
     .gift-details-body{padding:20px 0 0;animation:appear .35s ease}
     .gift-details-label{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+    
+    /* CORRECCIÓN DEL IBAN PARA MÓVILES */
     .gift-details-body .iban{
-      background:var(--paper-deep);border:1px solid var(--line);
-      border-radius:3px;padding:16px 18px;margin:0 0 14px;
-      font:400 20px var(--serif);letter-spacing:.08em;
-      text-align:center;color:var(--ink);overflow-wrap:anywhere;
+      background:var(--paper-deep);
+      border:1px solid var(--line);
+      border-radius:3px;
+      padding:16px 10px; /* Reducimos un poco el padding horizontal */
+      margin:0 0 14px;
+      font:500 18px var(--sans); /* Usamos Montserrat, más limpia para números */
+      letter-spacing:.06em;
+      text-align:center;
+      color:var(--ink);
+      word-break:break-word; /* Permite que salte de línea limpiamente */
     }
     .gift-details-body .fineprint{display:block;margin-top:10px;text-align:center;color:var(--green);font-size:10px;letter-spacing:.05em}
 
@@ -388,25 +396,16 @@
 
     /* CORRECCIONES DE CONTRASTE EN LA SECCIÓN OSCURA (MAPA) */
     .section--dark .map-panel { color: var(--ink); }
-    
-    /* Hacer los títulos mucho más oscuros */
     .section--dark .map-panel h3,
     .section--dark .map-panel h3 em,
     .section--dark .map-panel strong { color: var(--green-dark); }
-    
-    /* Hacer el texto de los párrafos más oscuro */
     .section--dark .map-panel p { color: var(--ink); }
-    
     .section--dark .map-panel .text-link { color: var(--green-dark); text-decoration-color: rgba(53,70,55,.4); }
     .section--dark .map-panel .panel-meta { color: var(--green-dark); }
     .section--dark .map-panel .bus-note .eyebrow { color: var(--green-dark); }
-    
-    /* Pestañas del mapa (Santiago, Iglesia, Pazo) más oscuras por defecto */
     .section--dark .map-tabs button { color: var(--ink); }
     .section--dark .map-tabs button[aria-pressed="true"] { background: var(--green-dark); color: #fff; }
     .section--dark .map-tabs button[aria-pressed="true"] .tab-num { color: #fff; }
-
-    /* Título principal de la sección en blanco puro para que destaque */
     .section--dark h2 { color: #ffffff; }
 
     @media(max-width:900px){
@@ -484,7 +483,12 @@
       .promo-code{display:block;padding:16px 20px;margin:14px 0 12px;font-size:22px;border-radius:3px;letter-spacing:.2em;text-align:center}
       .promo button{width:100%;padding:11px 16px;margin-top:0}
 
-      .gift-details-body .iban{font-size:16px;letter-spacing:.05em;padding:14px}
+      /* Ajuste extra del IBAN en móvil */
+      .gift-details-body .iban{
+        font-size:14px; /* Más pequeño para que quepa bien */
+        letter-spacing:.02em;
+        padding:14px 8px;
+      }
 
       .travel-grid{grid-template-columns:1fr;gap:30px}
       .travel-item{display:grid;grid-template-columns:45px 1fr;column-gap:12px}
@@ -776,7 +780,6 @@
               <summary>Si queréis tener un detalle</summary>
               <div class="gift-details-body">
                 <p class="gift-details-label">Cuenta bancaria · Ana y David</p>
-                <!-- NÚMERO DE CUENTA ACTUALIZADO -->
                 <div class="iban" id="ibanText">ES55 0073 0100 5609 0389 3289</div>
                 <button class="btn" id="copyIban" type="button" style="width:100%">Copiar número de cuenta</button>
                 <span class="fineprint" id="ibanStatus" role="status"></span>
@@ -941,8 +944,7 @@
       copyText(document.getElementById('promoCode').textContent.trim(), document.getElementById('promoStatus'), 'Código copiado.', this);
     });
     document.getElementById('copyIban').addEventListener('click', function() {
-      // Al hacer trim, copiará el IBAN con los espacios tal cual está en el HTML. 
-      // Si prefieres que lo copie sin espacios, cambia el textContent por .replace(/\s/g, '')
+      // Para copiar el IBAN sin espacios, si lo prefieres, cambia .trim() por .replace(/\s/g, '')
       copyText(document.getElementById('ibanText').textContent.trim(), document.getElementById('ibanStatus'), 'Número de cuenta copiado.', this);
     });
 
